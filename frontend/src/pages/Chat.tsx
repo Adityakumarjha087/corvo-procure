@@ -116,13 +116,14 @@ export default function ChatPage() {
                 {msgs.map((m, i) => (
                   <motion.div key={i} initial={{ opacity: 0, y: 8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 360, damping: 30 }}
                     className={cx("flex gap-2.5", m.role === "user" && "flex-row-reverse")}>
-                    <div className={cx("grid h-7 w-7 shrink-0 place-items-center rounded-lg", m.role === "user" ? "bg-panel2 text-muted" : "bg-accent/15 text-accent")}>
+                    <div aria-hidden="true" className={cx("grid h-7 w-7 shrink-0 place-items-center rounded-lg", m.role === "user" ? "bg-panel2 text-muted" : "bg-accent/15 text-accent")}>
                       {m.role === "user" ? <User className="h-3.5 w-3.5" /> : <Bot className="h-3.5 w-3.5" />}
                     </div>
                     <div className={cx("max-w-[78%] space-y-2", m.role === "user" && "items-end text-right")}>
                       {m.text && (
                         <div className={cx("inline-block rounded-2xl px-3.5 py-2 text-left text-[14px] leading-relaxed",
                           m.role === "user" ? "rounded-tr-sm bg-accent text-[rgb(var(--bg))]" : "rounded-tl-sm border border-line bg-panel2")}>
+                          <span className="sr-only">{m.role === "user" ? "You: " : "Assistant: "}</span>
                           <Rich text={m.text} />
                         </div>
                       )}
@@ -158,7 +159,7 @@ export default function ChatPage() {
                   </motion.div>
                 ))}
               </AnimatePresence>
-              {busy && <div className="flex gap-2.5"><div className="grid h-7 w-7 place-items-center rounded-lg bg-accent/15 text-accent"><Bot className="h-3.5 w-3.5" /></div><div className="rounded-2xl rounded-tl-sm border border-line bg-panel2 px-3"><Typing /></div></div>}
+              {busy && <div role="status" className="flex gap-2.5"><div aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-lg bg-accent/15 text-accent"><Bot className="h-3.5 w-3.5" /></div><div aria-hidden="true" className="rounded-2xl rounded-tl-sm border border-line bg-panel2 px-3"><Typing /></div><span className="sr-only">Assistant is typing</span></div>}
               <div ref={end} />
             </div>
             <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="border-t border-line p-3">
