@@ -88,7 +88,9 @@ export default function ChatPage() {
         if (!r.draft) { setDraft(null); setPreview(null); }
       }
     } catch (e: any) {
-      setMsgs((m) => [...m, { role: "assistant", text: `Sorry, that failed: ${e.message}` }]);
+      setMsgs((m) => [...m, { role: "assistant", text: silent ? `Sorry, that failed: ${e.message}` : `Sorry, that failed: ${e.message}. Your message is back in the box, so you can send it again.` }]);
+      // Don't lose what the requester typed: put it back unless they've already started a new message.
+      if (!silent) setInput((cur) => cur || text);
     } finally {
       setBusy(false);
       setTimeout(() => inputRef.current?.focus(), 30);
