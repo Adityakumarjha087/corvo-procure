@@ -44,6 +44,13 @@ export default function ChatPage() {
     .then((rows) => { setMineError(false); setMine(rows.filter((r: any) => r.requester === user.name).slice(0, 6)); })
     .catch(() => setMineError(true));
   useEffect(() => { loadMine(); }, [user.name]);
+  // Grow the message box with its content (up to its max height) and shrink it back after sending.
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  }, [input]);
   useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [msgs, busy]);
 
   useEffect(() => {
