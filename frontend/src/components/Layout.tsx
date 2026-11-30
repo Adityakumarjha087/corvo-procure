@@ -113,6 +113,7 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
     const t = setTimeout(() => api.get(`/api/items?q=${encodeURIComponent(q)}`).then(setItems).catch(() => setItems([])), 150);
     return () => clearTimeout(t);
   }, [q, open]);
+  useEffect(() => { if (open) document.getElementById(`palette-opt-${sel}`)?.scrollIntoView({ block: "nearest" }); }, [sel, open]);
   const pages = NAV.filter((n) => !q || n.label.toLowerCase().includes(q.toLowerCase()));
   const results = [
     ...pages.map((p) => ({ kind: "page", label: p.label, sub: p.hint, go: () => nav(p.to), Icon: p.icon })),
@@ -125,8 +126,8 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
           <motion.div role="dialog" aria-modal="true" aria-label="Command palette" initial={{ scale: 0.97, y: -8 }} animate={{ scale: 1, y: 0 }} className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl">
             <div className="flex items-center gap-2 border-b border-line px-4">
-              <Search className="h-4 w-4 text-muted" />
-              <input autoFocus aria-label="Jump to a page or search items" value={q} onChange={(e) => { setQ(e.target.value); setSel(0); }} placeholder="Jump to a page or search items…"
+              <Search aria-hidden="true" className="h-4 w-4 text-muted" />
+              <input autoFocus role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-activedescendant={results[sel] ? `palette-opt-${sel}` : undefined} aria-label="Jump to a page or search items" value={q} onChange={(e) => { setQ(e.target.value); setSel(0); }} placeholder="Jump to a page or search items…"
                 onKeyDown={(e) => {
                   if (e.key === "ArrowDown") { e.preventDefault(); setSel((s) => Math.min(s + 1, results.length - 1)); }
                   if (e.key === "ArrowUp") { e.preventDefault(); setSel((s) => Math.max(s - 1, 0)); }
@@ -136,16 +137,16 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
                 className="h-12 flex-1 bg-transparent text-sm focus:outline-none" />
               <Kbd>esc</Kbd>
             </div>
-            <div className="max-h-80 overflow-y-auto p-1.5">
+            <div id="palette-list" role="listbox" aria-label="Results" className="max-h-80 overflow-y-auto p-1.5">
               {results.map((r, i) => (
-                <button key={r.label} onMouseEnter={() => setSel(i)} onClick={() => { r.go(); onClose(); }}
+                <button key={`${r.kind}-${r.label}`} id={`palette-opt-${i}`} role="option" aria-selected={i === sel} tabIndex={-1} onMouseEnter={() => setSel(i)} onClick={() => { r.go(); onClose(); }}
                   className={cx("flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left", i === sel ? "bg-panel2" : "")}>
-                  <r.Icon className="h-4 w-4 text-muted" />
+                  <r.Icon aria-hidden="true" className="h-4 w-4 text-muted" />
                   <span className="flex-1 truncate text-sm">{r.label}</span>
                   <span className="text-[11.5px] text-faint">{r.sub}</span>
                 </button>
               ))}
-              {!results.length && <div className="px-3 py-6 text-center text-sm text-muted">No matches</div>}
+              {!results.length && <div role="status" className="px-3 py-6 text-center text-sm text-muted">No matches</div>}
             </div>
           </motion.div>
         </motion.div>
