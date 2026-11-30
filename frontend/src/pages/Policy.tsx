@@ -99,7 +99,7 @@ export default function PolicyPage() {
                     {tab === "rules" && <RuleLadder rules={doc.rules_text} fallback={doc.document.fallback} />}
                     {tab === "params" && schema && <Params doc={doc.document} labels={schema.params} />}
                     {tab === "changes" && <ChangeList changes={doc.changes} />}
-                    {tab === "json" && <pre className="max-h-[60vh] overflow-auto rounded-xl border border-line bg-panel2/60 p-4 font-mono text-[12px] leading-relaxed">{JSON.stringify(doc.document, null, 2)}</pre>}
+                    {tab === "json" && <pre tabIndex={0} role="region" aria-label="Policy document JSON" className="max-h-[60vh] overflow-auto rounded-xl border border-line bg-panel2/60 p-4 font-mono text-[12px] leading-relaxed">{JSON.stringify(doc.document, null, 2)}</pre>}
                   </div>
                 </Card>
               </motion.div>
@@ -272,7 +272,7 @@ function ImpactView({ impact }: { impact: any }) {
       <div className="mb-2 text-[12.5px]"><b>{impact.changed.length}</b> of {impact.lines} lines in “{impact.run_name}” would change. Versions used: {impact.versions_used_after.map((v: string) => `v${v}`).join(", ")}.</div>
       {impact.note && <div className="mb-2 rounded-lg border border-info/30 bg-info/5 p-2 text-[12.5px] text-info">{impact.note}</div>}
       {impact.changed.length > 0 && (
-        <div className="max-h-72 overflow-auto rounded-lg border border-line">
+        <div tabIndex={0} role="region" aria-label="Lines that would change" className="max-h-72 overflow-auto rounded-lg border border-line">
           <table className="w-full text-[12px]">
             <thead className="sticky top-0 bg-panel2 text-left text-[11px] text-faint"><tr><th scope="col" className="px-2.5 py-1.5">PR line</th><th scope="col" className="px-2.5 py-1.5">Item</th><th scope="col" className="px-2.5 py-1.5">Change</th></tr></thead>
             <tbody className="divide-y divide-line">

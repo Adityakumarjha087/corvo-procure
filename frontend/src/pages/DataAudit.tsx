@@ -78,7 +78,7 @@ export default function DataPage() {
             title={tab === "audit" ? "No activity recorded yet" : "No purchase orders or sourcing events yet"}
             desc={tab === "audit" ? "Every action — uploads, approvals, policy changes — will be listed here with who did it and when." : "Documents appear here once a request is turned into a PO or sourcing event."} />
         ) : tab === "audit" ? (
-          <div className="max-h-[60vh] overflow-auto rounded-lg border border-line">
+          <div tabIndex={0} role="region" aria-label="Audit log table" className="max-h-[60vh] overflow-auto rounded-lg border border-line">
             <table className="w-full text-[12.5px]">
               <thead className="sticky top-0 bg-panel2 text-left text-[11px] text-faint"><tr>{["When", "Who", "Action", "Entity", "Detail"].map((h) => <th key={h} scope="col" className="px-3 py-2 font-medium">{h}</th>)}</tr></thead>
               <tbody className="divide-y divide-line">
@@ -93,7 +93,7 @@ export default function DataPage() {
             </table>
           </div>
         ) : (
-          <div className="max-h-[60vh] overflow-auto rounded-lg border border-line">
+          <div tabIndex={0} role="region" aria-label="Purchase orders and sourcing events table" className="max-h-[60vh] overflow-auto rounded-lg border border-line">
             <table className="w-full text-[12.5px]">
               <thead className="sticky top-0 bg-panel2 text-left text-[11px] text-faint"><tr>{["Document", "Type", "From", "Supplier", "Plant", "Value", "Created"].map((h) => <th key={h} scope="col" className="px-3 py-2 font-medium">{h}</th>)}</tr></thead>
               <tbody className="divide-y divide-line">

@@ -264,7 +264,7 @@ function NotProcessed({ rows }: { rows: any[] }) {
 function LinesTable({ rows, q }: { rows: any[]; q: string }) {
   const f = rows.filter((r) => !q || JSON.stringify(r).toLowerCase().includes(q.toLowerCase()));
   return (
-    <Card className="overflow-x-auto">
+    <Card tabIndex={0} role="region" aria-label="Request lines table" className="overflow-x-auto">
       <table className="w-full min-w-[1100px] text-[12.5px]">
         <thead className="bg-panel2/60 text-left text-[11px] uppercase tracking-wider text-faint">
           <tr>{["PR / line", "Item", "Group", "PO", "Route", "Supplier", "Unit price", "Group value", "Suggested", "Ver."].map((h) => <th key={h} scope="col" className="px-3 py-2 font-medium">{h}</th>)}</tr>
@@ -418,7 +418,7 @@ function RequirementBlock({ r, idx, total }: { r: any; idx: number; total: numbe
         )}
 
         <Section icon={<FileSpreadsheet className="h-4 w-4" />} title={`PR lines (${r.lines.length})`}>
-          <div className="overflow-x-auto rounded-lg border border-line">
+          <div tabIndex={0} role="region" aria-label="PR lines table" className="overflow-x-auto rounded-lg border border-line">
             <table className="w-full text-[12.5px]">
               <thead className="bg-panel2/60 text-left text-[11px] text-faint"><tr>{["PR", "Created", "Requester", "As typed", "Qty", "Need by", "Urgency"].map((h) => <th key={h} scope="col" className="px-2.5 py-1.5 font-medium">{h}</th>)}</tr></thead>
               <tbody className="divide-y divide-line">
