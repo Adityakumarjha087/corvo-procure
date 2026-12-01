@@ -95,9 +95,10 @@ function AddContract({ open, onClose, onSaved }: { open: boolean; onClose: () =>
   const [step, setStep] = useState<"choose" | "form">("choose");
   const [c, setC] = useState<any>(blank);
   const [busy, setBusy] = useState(false);
+  const [errors, setErrors] = useState<string[]>([]);
   const [sups, setSups] = useState<any[]>([]);
   const [items, setItems] = useState<any[]>([]);
-  useEffect(() => { if (open) { setStep("choose"); setC(blank); api.get("/api/suppliers").then(setSups); api.get("/api/items").then(setItems); } }, [open]);
+  useEffect(() => { if (open) { setStep("choose"); setC(blank); setErrors([]); api.get("/api/suppliers").then(setSups); api.get("/api/items").then(setItems); } }, [open]);
 
   const extract = async (files: File[]) => {
     setBusy(true);
@@ -109,7 +110,22 @@ function AddContract({ open, onClose, onSaved }: { open: boolean; onClose: () =>
       toast.success(`Read ${r.contract_id || "contract"}: ${r.lines.length} item line(s)`, { description: r.warnings.length ? "Check the highlighted points before saving." : "Review and save." });
     } catch (e: any) { toast.error(e.message); } finally { setBusy(false); }
   };
+  const problems = (): string[] => {
+    const out: string[] = [];
+    if (!c.contract_id?.trim()) out.push("Enter the contract number.");
+    if (!c.supplier_id) out.push("Choose the supplier.");
+    if (!c.start_date || !c.end_date) out.push("Enter both validity dates.");
+    else if (c.end_date < c.start_date) out.push("The end date is before the start date.");
+    if (!(Number(c.value_cap) > 0)) out.push("Enter a value ceiling above zero.");
+    const filled = c.lines.filter((l: any) => l.item_code);
+    if (filled.length === 0) out.push("Add at least one item line.");
+    else if (filled.some((l: any) => !(Number(l.rate) > 0))) out.push("Every item line needs a rate above zero.");
+    return out;
+  };
   const save = async () => {
+    const found = problems();
+    if (found.length) { setErrors(found); return; }
+    setErrors([]);
     setBusy(true);
     try {
       await api.post("/api/contracts", { ...c, value_cap: Number(c.value_cap), consumed_value: Number(c.consumed_value || 0), lines: c.lines.filter((l: any) => l.item_code).map((l: any) => ({ ...l, rate: Number(l.rate) })) });
@@ -129,6 +145,7 @@ function AddContract({ open, onClose, onSaved }: { open: boolean; onClose: () =>
         </div>
       ) : (
         <div className="space-y-3">
+          {errors.length > 0 && <div role="alert" className="rounded-lg border border-bad/30 bg-bad/5 p-3 text-[12.5px]">{errors.map((w) => <div key={w}>• {w}</div>)}</div>}
           {c.warnings?.length > 0 && <div className="rounded-lg border border-warn/30 bg-warn/5 p-3 text-[12.5px]">{c.warnings.map((w: string) => <div key={w}>• {w}</div>)}</div>}
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Contract number"><input value={c.contract_id || ""} onChange={(e) => set("contract_id", e.target.value.toUpperCase())} className={inputCls} placeholder="RC-2026-031" /></Field>
