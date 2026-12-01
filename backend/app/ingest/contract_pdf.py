@@ -38,8 +38,8 @@ def extract_contract(text: str) -> dict:
         out["supplier_id"] = m.group(1).upper() if m else None
         out["supplier_name"] = None
     m = re.search(r"valid\s+from\s+(\S+)\s+to\s+(\S+)", flat, re.I)
-    out["start_date"] = parse_date(m.group(1).strip(" ,(")) if m else None
-    out["end_date"] = parse_date(m.group(2).strip(" ,(")) if m else None
+    out["start_date"] = parse_date(m.group(1).strip(" ,.;()")) if m else None
+    out["end_date"] = parse_date(m.group(2).strip(" ,.;()")) if m else None
     m = re.search(r"(?:not\s+exceed|ceiling[^0-9]{0,40})\s*(?:INR|Rs\.?|₹)\s*([\d,]+(?:\.\d+)?)", flat, re.I)
     out["value_cap"] = _num(m.group(1)) if m else None
 
