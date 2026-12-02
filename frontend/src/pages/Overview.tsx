@@ -26,14 +26,14 @@ export default function Overview() {
   const user = useUser();
   const nav = useNavigate();
   const [runs, setRuns] = useState<any[] | null>(null);
-  const [audit, setAudit] = useState<any[]>([]);
+  const [audit, setAudit] = useState<any[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [runsError, setRunsError] = useState(false);
   const [auditError, setAuditError] = useState(false);
   const load = () => {
     setRunsError(false); setAuditError(false);
     api.get("/api/runs").then(setRuns).catch(() => { setRuns([]); setRunsError(true); });
-    api.get("/api/audit?limit=8").then(setAudit).catch(() => setAuditError(true));
+    api.get("/api/audit?limit=8").then(setAudit).catch(() => { setAudit([]); setAuditError(true); });
   };
   useEffect(load, []);
   const latest = runs?.[0];
@@ -176,8 +176,9 @@ export default function Overview() {
               Couldn't load recent activity. <button className="text-accent underline" onClick={load}>Try again</button>
             </div>
           )}
-          {!auditError && audit.length === 0 && <div className="py-4 text-sm text-muted">No activity yet.</div>}
-          {audit.map((a, i) => (
+          {audit === null && <Skeleton className="my-3 h-16" />}
+          {audit?.length === 0 && !auditError && <div className="py-4 text-sm text-muted">No activity yet.</div>}
+          {audit?.map((a, i) => (
             <motion.div key={a.id} {...stagger(i)} className="flex items-center gap-3 py-2 text-[13px]">
               <span className="w-24 shrink-0 text-faint">{ago(a.at)}</span>
               <span className="font-medium">{a.actor}</span>
