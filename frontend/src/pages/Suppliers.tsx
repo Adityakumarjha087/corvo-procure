@@ -68,7 +68,7 @@ export default function SuppliersPage() {
               <button key={it.item_code} onClick={() => setItem(it.item_code)} aria-current={item === it.item_code ? "true" : undefined} className={cx("relative flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left", item === it.item_code ? "bg-panel2" : "hover:bg-panel2/60")}>
                 {item === it.item_code && <motion.span layoutId="item-sel" className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-accent" />}
                 <span className="min-w-0"><Mono className="text-accent">{it.item_code}</Mono><span className="block truncate text-[12.5px]">{it.description}</span></span>
-                <Badge tone={counts[it.item_code] ? "muted" : "warn"}>{counts[it.item_code] || 0}</Badge>
+                {all && <span title={`${counts[it.item_code] || 0} preferred supplier(s)`}><span className="sr-only">{counts[it.item_code] || 0} preferred supplier(s)</span><Badge tone={counts[it.item_code] ? "muted" : "warn"}><span aria-hidden="true">{counts[it.item_code] || 0}</span></Badge></span>}
               </button>
             ))}
           </div>
