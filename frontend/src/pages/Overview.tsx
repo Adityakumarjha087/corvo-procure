@@ -151,18 +151,18 @@ export default function Overview() {
 
       <Card className="mt-4 p-5">
         <div className="mb-4 flex items-center gap-2"><Workflow className="h-4 w-4 text-accent" /><h3 className="text-[15px] font-semibold">How every PR line is decided</h3></div>
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-8">
+        <ol aria-label="Decision stages" className="grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-8">
           {STAGES.map(([n, t, d], i) => (
-            <motion.div key={n} {...stagger(i)} className="group relative rounded-xl border border-line bg-panel2/60 p-3 transition-colors hover:border-accent/40">
+            <motion.li key={n} {...stagger(i)} className="group relative rounded-xl border border-line bg-panel2/60 p-3 transition-colors hover:border-accent/40">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[11px] text-accent">§{n}</span>
-                {i < STAGES.length - 1 && <ArrowRight className="hidden h-3.5 w-3.5 text-faint xl:block" />}
+                {i < STAGES.length - 1 && <ArrowRight aria-hidden="true" className="hidden h-3.5 w-3.5 text-faint xl:block" />}
               </div>
               <div className="mt-1 text-[13.5px] font-semibold">{t}</div>
               <div className="mt-0.5 text-[11.5px] leading-snug text-muted">{d}</div>
-            </motion.div>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </Card>
 
       <Card className="mt-4 p-5">
