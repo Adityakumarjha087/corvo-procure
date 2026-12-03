@@ -177,6 +177,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <HealthCtx.Provider value={ctx}>
+      <a href="#main" className="sr-only z-[60] rounded-lg bg-panel px-3 py-2 text-sm font-medium text-ink shadow-lg focus:not-sr-only focus:fixed focus:left-3 focus:top-3">Skip to main content</a>
       <div className="flex h-full">
         <aside className="hidden w-[236px] shrink-0 flex-col border-r border-line bg-panel/60 lg:flex">
           <div className="flex items-center gap-2.5 px-5 py-5">
@@ -226,7 +227,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <UserMenu />
           </header>
           {!online && <div className="border-b border-bad/30 bg-bad/10 px-6 py-2 text-[13px] text-bad">The API is not reachable. Start the backend, then this page reconnects by itself.</div>}
-          <main className="relative min-w-0 flex-1 overflow-x-hidden">
+          <main id="main" tabIndex={-1} className="relative min-w-0 focus:outline-none flex-1 overflow-x-hidden">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-64 grid-bg opacity-60" />
             <AnimatePresence mode="wait">
               <motion.div key={loc.pathname} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.2 }}
