@@ -136,14 +136,14 @@ export function Modal({ open, onClose, title, children, footer, wide }: { open: 
             ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title}
             initial={{ y: 16, scale: 0.98, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }} exit={{ y: 10, opacity: 0 }}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            className={cx("relative w-full rounded-2xl border border-line bg-panel shadow-2xl focus:outline-none", wide ? "max-w-4xl" : "max-w-lg")}
+            className={cx("relative flex max-h-[calc(100dvh-2rem)] w-full flex-col rounded-2xl border border-line bg-panel shadow-2xl focus:outline-none", wide ? "max-w-4xl" : "max-w-lg")}
           >
-            <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
+            <div className="flex shrink-0 items-center justify-between border-b border-line px-5 py-3.5">
               <h3 className="text-base font-semibold">{title}</h3>
               <button onClick={onClose} className="rounded-md p-1 text-muted hover:bg-panel2 hover:text-ink" aria-label="Close"><X className="h-4 w-4" /></button>
             </div>
-            <div className="max-h-[70vh] overflow-y-auto px-5 py-4">{children}</div>
-            {footer && <div className="flex justify-end gap-2 border-t border-line px-5 py-3">{footer}</div>}
+            <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
+            {footer && <div className="flex shrink-0 justify-end gap-2 border-t border-line px-5 py-3">{footer}</div>}
           </motion.div>
         </motion.div>
       )}
