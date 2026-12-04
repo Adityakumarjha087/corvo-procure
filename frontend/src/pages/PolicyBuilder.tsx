@@ -152,20 +152,20 @@ function RuleCard({ rule, baseRule, index, total, open, schema, onToggle, onChan
                   <div className="space-y-1.5">
                     {conds.map((c, ci) => (
                       <div key={ci} className="grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.2fr)_28px] gap-1.5">
-                        <select value={c.fact} onChange={(e) => set((r) => { r.when = { all: clone(conds) }; r.when.all[ci].fact = e.target.value; })} className={inputCls} title={schema.facts[c.fact]}>
+                        <select aria-label={`Condition ${ci + 1} fact`} value={c.fact} onChange={(e) => set((r) => { r.when = { all: clone(conds) }; r.when.all[ci].fact = e.target.value; })} className={inputCls} title={schema.facts[c.fact]}>
                           {facts.map((f) => <option key={f} value={f}>{f.replace(/_/g, " ")}</option>)}
                         </select>
-                        <select value={c.op} onChange={(e) => set((r) => { r.when = { all: clone(conds) }; r.when.all[ci].op = e.target.value; })} className={inputCls}>
+                        <select aria-label={`Condition ${ci + 1} operator`} value={c.op} onChange={(e) => set((r) => { r.when = { all: clone(conds) }; r.when.all[ci].op = e.target.value; })} className={inputCls}>
                           {Object.entries(OP_LABEL).map(([o, l]) => <option key={o} value={o}>{l}</option>)}
                         </select>
                         {c.op === "exists" || c.op === "not_exists" ? <span /> : BOOL_FACTS.has(c.fact) ? (
-                          <select value={String(c.value)} onChange={(e) => set((r) => { r.when = { all: clone(conds) }; r.when.all[ci].value = e.target.value === "true"; })} className={inputCls}>
+                          <select aria-label={`Condition ${ci + 1} value`} value={String(c.value)} onChange={(e) => set((r) => { r.when = { all: clone(conds) }; r.when.all[ci].value = e.target.value === "true"; })} className={inputCls}>
                             <option value="true">yes</option><option value="false">no</option>
                           </select>
                         ) : (
-                          <ValueInput c={c} onCommit={(v) => set((r) => { r.when = { all: clone(conds) }; r.when.all[ci].value = parseValue(c.fact, c.op, v); })} />
+                          <ValueInput c={c} label={`Condition ${ci + 1} value`} onCommit={(v) => set((r) => { r.when = { all: clone(conds) }; r.when.all[ci].value = parseValue(c.fact, c.op, v); })} />
                         )}
-                        <IconBtn label="Remove condition" onClick={() => set((r) => { r.when = { all: conds.filter((_, j) => j !== ci) }; })}><X className="h-3.5 w-3.5" /></IconBtn>
+                        <IconBtn label={`Remove condition ${ci + 1}`} onClick={() => set((r) => { r.when = { all: conds.filter((_, j) => j !== ci) }; })}><X className="h-3.5 w-3.5" /></IconBtn>
                       </div>
                     ))}
                     <button onClick={() => set((r) => { r.when = { all: [...conds, { fact: "value", op: "lt", value: 100000 }] }; })} className="text-[12px] text-accent">+ Add condition</button>
@@ -218,10 +218,10 @@ function RuleCard({ rule, baseRule, index, total, open, schema, onToggle, onChan
   );
 }
 
-function ValueInput({ c, onCommit }: { c: Cond; onCommit: (v: string) => void }) {
+function ValueInput({ c, label, onCommit }: { c: Cond; label: string; onCommit: (v: string) => void }) {
   const [v, setV] = useState(valueText(c));
   useEffect(() => setV(valueText(c)), [c.fact, c.op, JSON.stringify(c.value)]);
-  return <input value={v} onChange={(e) => setV(e.target.value)} onBlur={() => onCommit(v)} onKeyDown={(e) => e.key === "Enter" && onCommit(v)} className={cx(inputCls, "font-mono")} />;
+  return <input aria-label={label} value={v} onChange={(e) => setV(e.target.value)} onBlur={() => onCommit(v)} onKeyDown={(e) => e.key === "Enter" && onCommit(v)} className={cx(inputCls, "font-mono")} />;
 }
 
 function supplierChoice(s: any): string {
