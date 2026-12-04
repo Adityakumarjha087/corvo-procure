@@ -128,10 +128,10 @@ function RuleCard({ rule, baseRule, index, total, open, schema, onToggle, onChan
         </button>
         <Badge tone={routeInfo(rule.then?.route || "").tone}>{routeInfo(rule.then?.route || "").label}</Badge>
         {changed && <Badge tone={changed === "new" ? "ok" : "warn"}>{changed}</Badge>}
-        <IconBtn label="Move up" disabled={index === 0} onClick={() => onMove(-1)}><ArrowUp className="h-3.5 w-3.5" /></IconBtn>
-        <IconBtn label="Move down" disabled={index === total - 1} onClick={() => onMove(1)}><ArrowDown className="h-3.5 w-3.5" /></IconBtn>
-        <IconBtn label={enabled ? "Disable rule" : "Enable rule"} onClick={() => set((r) => (r.enabled = !enabled))}><Power className={cx("h-3.5 w-3.5", enabled ? "text-ok" : "text-faint")} /></IconBtn>
-        <IconBtn label="Delete rule" onClick={onDelete}><Trash2 className="h-3.5 w-3.5 hover:text-bad" /></IconBtn>
+        <IconBtn label={`Move rule ${rule.id} up`} disabled={index === 0} onClick={() => onMove(-1)}><ArrowUp className="h-3.5 w-3.5" /></IconBtn>
+        <IconBtn label={`Move rule ${rule.id} down`} disabled={index === total - 1} onClick={() => onMove(1)}><ArrowDown className="h-3.5 w-3.5" /></IconBtn>
+        <IconBtn label={`${enabled ? "Disable" : "Enable"} rule ${rule.id}`} onClick={() => set((r) => (r.enabled = !enabled))}><Power className={cx("h-3.5 w-3.5", enabled ? "text-ok" : "text-faint")} /></IconBtn>
+        <IconBtn label={`Delete rule ${rule.id}`} onClick={onDelete}><Trash2 className="h-3.5 w-3.5 hover:text-bad" /></IconBtn>
         <IconBtn label={`${open ? "Collapse" : "Edit"} rule ${rule.id}`} expanded={open} onClick={onToggle}><ChevronDown className={cx("h-4 w-4 transition-transform", open && "rotate-180")} /></IconBtn>
       </div>
       <AnimatePresence>
